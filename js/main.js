@@ -32,7 +32,7 @@ const CONFIG = {
   metaPixelId: "",
 
   // Links do rodapé
-  links: { terms: "", privacy: "privacidade.html", contact: "" }
+  links: { terms: "", privacy: "privacidade.html", contact: "mailto:gvfl2026@gmail.com" }
 };
 
 /* ---------- Pixel da Meta ---------- */
