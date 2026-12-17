@@ -29,7 +29,7 @@ const CONFIG = {
 
   // Pixel da Meta (Facebook/Instagram Ads). Cole só o número, ex.: "123456789012345"
   // Envia PageView ao abrir a página e InitiateCheckout ao clicar em comprar.
-  metaPixelId: "",
+  metaPixelId: "942022625566594",
 
   // Links do rodapé
   links: { terms: "", privacy: "privacidade.html", contact: "mailto:gvfl2026@gmail.com" }
