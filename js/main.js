@@ -27,9 +27,27 @@ const CONFIG = {
   guaranteeDays: 7,       // prazo de arrependimento do CDC (art. 49) para compras on-line
   guaranteeText: "Você tem 7 dias, a partir da compra, para conhecer o e-book e os bônus com calma. Se achar que o material não é para você, peça o reembolso integral pela plataforma de compra, sem precisar justificar.",
 
+  // Pixel da Meta (Facebook/Instagram Ads). Cole só o número, ex.: "123456789012345"
+  // Envia PageView ao abrir a página e InitiateCheckout ao clicar em comprar.
+  metaPixelId: "",
+
   // Links do rodapé
-  links: { terms: "", privacy: "", contact: "" }
+  links: { terms: "", privacy: "privacidade.html", contact: "" }
 };
+
+/* ---------- Pixel da Meta ---------- */
+(function loadMetaPixel(id) {
+  if (!id || !/^\d{6,20}$/.test(String(id))) return;
+  /* eslint-disable */
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  /* eslint-enable */
+  window.fbq("init", String(id));
+  window.fbq("track", "PageView");
+})(CONFIG.metaPixelId);
 
 (function () {
   "use strict";
@@ -67,6 +85,11 @@ const CONFIG = {
     btn.addEventListener("click", () => {
       // Gancho para pixel/analytics: window.dataLayer, fbq, etc.
       if (window.dataLayer) window.dataLayer.push({ event: "cta_click", cta: btn.dataset.cta });
+      if (checkoutHref && typeof window.fbq === "function") {
+        const data = { content_name: "Dinheiro Sob Controle", currency: "BRL" };
+        if (typeof CONFIG.price === "number") data.value = CONFIG.price;
+        window.fbq("track", "InitiateCheckout", data);
+      }
     });
   });
   if (!checkoutHref) console.info("[Dinheiro Sob Controle] Defina CONFIG.checkoutUrl em js/main.js para ativar a compra.");
