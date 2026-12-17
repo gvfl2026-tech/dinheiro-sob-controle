@@ -7,7 +7,7 @@
    ========================================================= */
 const CONFIG = {
   // Link do checkout (Hotmart, Kiwify, Eduzz, etc.). Ex.: "https://pay.exemplo.com/abc123"
-  checkoutUrl: "",
+  checkoutUrl: "https://pay.bilion.com.br/2d83496b-1d80-4277-8e05-478c2949d34b",
 
   // Abrir o checkout em nova aba?
   checkoutNewTab: false,
